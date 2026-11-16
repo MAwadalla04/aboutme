@@ -2621,6 +2621,24 @@ body.knicks-mode .pg-panel-backdrop {
 
 body.knicks-mode .app-projects main { background: var(--knicks-blue); }
 
+/* Showpiece: Knicks mode floods out of its toggle and recedes into it (toggleKnicksMode in App.js). */
+html[data-knicks-flood]::view-transition-old(root),
+html[data-knicks-flood]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-knicks-flood='out']::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* The circle is the transition; colors inside it land at their final values immediately. */
+html[data-knicks-flood] *,
+html[data-knicks-flood] *::before,
+html[data-knicks-flood] *::after {
+  transition: none !important;
+}
+
 body.knicks-mode header::after {
   content: '';
   position: absolute;
