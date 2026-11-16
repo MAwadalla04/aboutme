@@ -853,6 +853,27 @@ body.knicks-mode .pg-visual {
   }
 }
 
+/* Showpiece: the project visual travels between its row and the case-study panel (Projects.js). */
+::view-transition-group(project-visual) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+html[data-project-morph='close']::view-transition-group(project-visual) {
+  animation-duration: 360ms;
+}
+
+html[data-project-morph]::view-transition-old(root),
+html[data-project-morph]::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html[data-project-morph='close']::view-transition-old(root),
+html[data-project-morph='close']::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
 .pg-panel h2 {
   margin: 0.6rem 3.5rem 1.5rem 0;
   font-family: var(--font-headline);
