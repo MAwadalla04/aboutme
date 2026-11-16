@@ -549,6 +549,85 @@ body.knicks-mode .pg-visual {
   height: auto;
 }
 
+/* Showpiece: evidence draws itself in each time a project row opens.
+   Lines lead, fills and labels follow, the highlight lands last. */
+.live-project-index .pg-index-panel .pg-art [pathLength] {
+  animation: pg-draw 720ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+.live-project-index .pg-index-panel g.pg-art-paper {
+  animation: pg-fill 420ms ease-out 240ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-art-paper[pathLength] {
+  animation: pg-draw 720ms cubic-bezier(0.23, 1, 0.32, 1) backwards, pg-fill 420ms ease-out 240ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-art [stroke-dasharray] {
+  animation: pg-fade 320ms ease-out 220ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-art text {
+  animation: pg-fade 320ms ease-out 280ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-art-highlight,
+.live-project-index .pg-index-panel .pg-art-accent:not([pathLength]) {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pg-pop 420ms cubic-bezier(0.23, 1, 0.32, 1) 440ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-art-accent:not([pathLength]) {
+  animation-delay: 520ms;
+}
+
+.live-project-index .pg-index-panel .pg-art-accent[pathLength] {
+  animation: pg-draw 360ms cubic-bezier(0.23, 1, 0.32, 1) 560ms backwards;
+}
+
+.live-project-index .pg-index-panel .pg-visual-screenshot {
+  overflow: hidden;
+}
+
+.live-project-index .pg-index-panel .pg-visual-screenshot img {
+  animation: pg-reveal 760ms cubic-bezier(0.77, 0, 0.175, 1) backwards, pg-settle 1100ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+
+@keyframes pg-draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+
+@keyframes pg-fill {
+  from { fill-opacity: 0; }
+}
+
+@keyframes pg-fade {
+  from { opacity: 0; }
+}
+
+@keyframes pg-pop {
+  0% { opacity: 0; transform: scale(0.7); }
+  65% { opacity: 1; transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pg-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes pg-settle {
+  from { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-project-index .pg-index-panel .pg-art *,
+  .live-project-index .pg-index-panel .pg-visual-screenshot img {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 900px) {
   .pg-index-featured .pg-index-panel {
     grid-template-columns: 1fr;
@@ -960,10 +1039,44 @@ html[data-project-morph='close']::view-transition-new(root) {
   line-height: 1;
 }
 
-.pg-panel-footer span {
+.pg-panel-footer > div > span {
   margin-top: 0.2rem;
   color: var(--pg-muted);
   font-size: 0.66rem;
+}
+
+/* Showpiece: plain metrics roll into place like an odometer when the case study opens. */
+.pg-roll {
+  display: inline-flex;
+}
+
+.pg-roll-col,
+.pg-roll-char,
+.pg-roll-reel > span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.pg-roll-col {
+  overflow: hidden;
+}
+
+.pg-roll-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(var(--digit) * -10%));
+  animation: pg-roll calc(700ms + var(--col) * 70ms) cubic-bezier(0.23, 1, 0.32, 1) 140ms backwards;
+}
+
+@keyframes pg-roll {
+  from { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-roll-reel {
+    animation: none;
+  }
 }
 
 .pg-panel-footer a {

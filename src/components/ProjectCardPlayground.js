@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './ProjectCardPlayground.css';
 import { PROJECTS } from '../data/projects';
-import { ArrowIcon, CloseIcon, ExternalIcon, ProjectVisual } from './ProjectVisual';
+import { ArrowIcon, CloseIcon, ExternalIcon, ProjectVisual, RollingMetric } from './ProjectVisual';
 
 const CASE_STUDY_TABS = ['problem', 'build', 'result'];
 
@@ -293,7 +293,7 @@ export const CaseStudyPanel = ({ project, onClose }) => {
           </div>
         ))}
         <div className="pg-panel-footer">
-          <div><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
+          <div><strong><RollingMetric value={project.metric} /></strong><span>{project.metricLabel}</span></div>
           <a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ExternalIcon /></a>
         </div>
       </section>
