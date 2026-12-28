@@ -28,7 +28,7 @@ Evaluated primarily in desktop browsers during resume reviews and technical scre
 - Live project cards with expandable details, technology tags, and case study modals.
 - Interactive hero graph demonstrating autograd computational DAG and backpropagation principles.
 - Direct links to live deployments (KnicksIQ) and downloadable resume.
-- Easter eggs reflecting personality: optional Knicks theme toggle, terminal easter egg, and `/useless` link.
+- Personal touches: Knicks colors, a draggable championship ring, terminal easter egg, and `/useless` link.
 
 ## Brand Commitments
 
@@ -56,4 +56,4 @@ Evaluated primarily in desktop browsers during resume reviews and technical scre
 - Keyboard navigability with visible focus indicators across all interactive elements.
 - Accessible modal dialogs with focus trapping and ESC key dismissal.
 - Full support for `prefers-reduced-motion` to skip the intro animation and graph timelines.
-- Color contrast meeting WCAG AA requirements in both default and Knicks themes.
+- Color contrast meeting WCAG AA requirements across the Knicks palette.

@@ -38,9 +38,11 @@ const VisualIndex = ({ onOpen }) => {
                       <button type="button" className="projects-index-case-study" onClick={() => onOpen(project)}>
                         Project description <ArrowIcon />
                       </button>
-                      <a href={project.href} target="_blank" rel="noopener noreferrer">
-                        {project.linkLabel} <ExternalIcon />
-                      </a>
+                      {project.href && (
+                        <a href={project.href} target="_blank" rel="noopener noreferrer">
+                          {project.linkLabel} <ExternalIcon />
+                        </a>
+                      )}
                     </div>
                   </div>
                   <div className="pg-index-preview">

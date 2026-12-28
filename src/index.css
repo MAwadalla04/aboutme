@@ -31,7 +31,6 @@
   --project-accent-standard: #aeb4ba;
   --modal-bg: var(--modal-surface);
   --modal-backdrop: var(--overlay-backdrop);
-  --dock-bg: rgba(255, 255, 255, 0.72);
   --overlay-backdrop: rgba(9, 10, 11, 0.72);
   --modal-surface: rgba(255, 255, 255, 0.94);
   --focus-ring: var(--text-primary);
@@ -1574,6 +1573,7 @@ footer {
 }
 
 body.knicks-mode .intro-skip {
+  right: calc(max(var(--stripe-width), env(safe-area-inset-right)) + 1.5rem);
   background: rgba(17, 29, 47, 0.85);
   color: #ffffff;
   border-color: rgba(245, 132, 38, 0.4);
@@ -2423,11 +2423,7 @@ body.project-modal-open .dock-wrapper {
   width: max-content;
   padding: 0.45rem;
   border-radius: 1rem;
-  background: var(--dock-bg);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: var(--shadow-md);
+  background: transparent;
 }
 
 .dock[data-direction="top"] { align-items: flex-start; }
@@ -2451,7 +2447,7 @@ body.project-modal-open .dock-wrapper {
   justify-content: center;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: var(--bg-card);
+  background: transparent;
   border: 1px solid var(--border-color);
   color: var(--accent-primary);
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -2577,7 +2573,6 @@ body.knicks-mode {
   --glass-border: #4b94c8;
   --header-bg: var(--knicks-navy);
   --header-bg-strong: var(--knicks-navy);
-  --dock-bg: #111d2f;
   --overlay-backdrop: rgba(17, 29, 47, 0.55);
   --modal-surface: #111d2f;
   --focus-ring: #ffffff;
@@ -2619,25 +2614,8 @@ body.knicks-mode .pg-panel-backdrop {
   --pg-orange: var(--knicks-orange);
 }
 
-body.knicks-mode .app-projects main { background: var(--knicks-blue); }
-
-/* Showpiece: Knicks mode floods out of its toggle and recedes into it (toggleKnicksMode in App.js). */
-html[data-knicks-flood]::view-transition-old(root),
-html[data-knicks-flood]::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-html[data-knicks-flood='out']::view-transition-old(root) {
-  z-index: 1;
-}
-
-/* The circle is the transition; colors inside it land at their final values immediately. */
-html[data-knicks-flood] *,
-html[data-knicks-flood] *::before,
-html[data-knicks-flood] *::after {
-  transition: none !important;
-}
+body.knicks-mode .app-projects main,
+body.knicks-mode .projects-index { background: transparent; }
 
 body.knicks-mode header::after {
   content: '';
@@ -2704,7 +2682,102 @@ body.knicks-mode header .surprise-nav-btn { border-color: #ffffff; }
 body.knicks-mode header :is(a, button):focus-visible { outline-color: #ffffff; }
 body.knicks-mode header .surprise-nav-btn:hover { color: var(--knicks-navy); }
 
-body.knicks-mode .App { position: relative; }
+body.knicks-mode .App {
+  position: relative;
+  isolation: isolate;
+}
+
+.knicks-bends {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 96% 20%, #90451d, transparent 28%),
+    radial-gradient(ellipse at 15% 0%, var(--knicks-blue), transparent 70%),
+    #08294e;
+}
+
+.App:has(.intro-overlay:not(.intro-phase-landing)) .knicks-bends {
+  display: none;
+}
+
+.knicks-motion {
+  display: none;
+  vertical-align: middle;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  color: var(--knicks-orange);
+  background: transparent;
+  cursor: pointer;
+}
+
+.knicks-ring {
+  display: block;
+  width: min(32%, 23rem);
+  height: auto;
+  aspect-ratio: 1;
+  position: absolute;
+  top: 55%;
+  right: -1%;
+  transform: translateY(-50%);
+  z-index: 3;
+  background-size: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas.knicks-ring[hidden] { display: none; }
+
+canvas.knicks-ring {
+  cursor: grab;
+  touch-action: none;
+}
+
+canvas.knicks-ring:active { cursor: grabbing; }
+canvas.knicks-ring:focus-visible { outline: 2px solid var(--knicks-orange); }
+
+body.knicks-mode .hero-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 23rem;
+  background: #091c3b;
+  box-shadow: 0 0 0 8px #091c3b, 0 0 24px 14px #091c3b;
+}
+
+body.knicks-mode .hero-actions a {
+  justify-content: center;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+@media (max-width: 480px) {
+  body.knicks-mode .hero-actions {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+body.knicks-mode .hero-content { max-width: min(800px, 76%); }
+
+@media (max-width: 768px) {
+  body.knicks-mode .hero-content { max-width: none; }
+
+  .knicks-ring {
+    position: relative;
+    inset: auto;
+    float: right;
+    transform: none;
+    width: min(36vw, 100% - 11.75rem, 10rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .knicks-motion { display: inline-grid; place-items: center; }
+}
 
 body.knicks-mode .App::before {
   content: '';
@@ -2795,7 +2868,6 @@ body.knicks-mode .live-project-index .pg-index-panel {
   }
 }
 body.knicks-mode .pg-panel { border-top: 6px solid var(--knicks-orange); }
-body.knicks-mode .dock { border: 2px solid var(--knicks-blue); border-bottom: 5px solid var(--knicks-orange); }
 body.knicks-mode footer {
   color: #ffffff;
   background: var(--knicks-navy);
@@ -2811,14 +2883,14 @@ body.knicks-mode footer .visit-count { color: #ffffff; background: transparent; 
   }
 }
 
-body.knicks-mode :is(.hero-info-item svg, .contact-link svg, .dock-icon, .experience-company, .knicks-trigger) { color: var(--knicks-orange); }
+body.knicks-mode :is(.hero-info-item svg, .contact-link svg, .dock-icon, .experience-company) { color: var(--knicks-orange); }
+body.knicks-mode .dock-svg { filter: drop-shadow(0 1px 2px var(--knicks-navy)); }
 body.knicks-mode .hero .tagline { background: var(--knicks-navy); }
 body.knicks-mode .hero-info-item { border-color: #70add6; }
 body.knicks-mode .dock-icon:hover { color: #ffffff; }
 body.knicks-mode .pg-panel a { color: #ffffff; }
 body.knicks-mode .skip-link { color: var(--knicks-navy); background: var(--knicks-orange); }
 
-/* Keep theme changes consistent without changing interaction transforms. */
 body :is(h1, h2, h3, h4, a, .pg-index-title, .projects-index-case-study, .pg-tabs button, .menu-toggle, .dock-icon) {
   transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease, transform 160ms ease;
 }
@@ -2838,23 +2910,6 @@ body :is(h1, h2, h3, h4, a, .pg-index-title, .projects-index-case-study, .pg-tab
 @keyframes agTraverse {
   from { visibility: visible; stroke-dashoffset: var(--beam-from); }
   to { visibility: visible; stroke-dashoffset: var(--beam-to); }
-}
-
-.knicks-mode-indicator {
-  display: inline-block;
-  width: 0.52rem;
-  height: 0.52rem;
-  margin-left: 0.55rem;
-  vertical-align: 0.04rem;
-  border: 1px solid var(--accent-secondary);
-  background: transparent;
-  transition: background-color 240ms ease, border-color 240ms ease, box-shadow 240ms ease;
-}
-
-.knicks-mode-indicator.is-active {
-  border-color: var(--knicks-orange);
-  background: var(--knicks-orange);
-  box-shadow: 0 0 0 3px rgba(245, 132, 38, 0.16);
 }
 
 .section-title {
@@ -2992,22 +3047,6 @@ body :is(h1, h2, h3, h4, a, .pg-index-title, .projects-index-case-study, .pg-tab
   height: 3rem;
   margin: 1rem 0 1rem 0.22rem;
   background: var(--border-color);
-}
-
-.knicks-trigger {
-  padding: 0;
-  color: inherit;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px dashed currentColor;
-  font: inherit;
-  cursor: pointer;
-}
-
-.knicks-trigger:hover,
-.knicks-trigger[aria-pressed='true'] {
-  color: var(--accent-primary);
-  border-bottom-style: solid;
 }
 
 .acc-root {
@@ -3158,7 +3197,6 @@ body :is(h1, h2, h3, h4, a, .pg-index-title, .projects-index-case-study, .pg-tab
   .terminal-egg,
   .about-beat,
   .nav-links a::after,
-  .knicks-mode-indicator,
   .project-cta,
   .projects-index-case-study,
   .nav-links.is-open {
@@ -3203,7 +3241,7 @@ body :is(h1, h2, h3, h4, a, .pg-index-title, .projects-index-case-study, .pg-tab
     left: auto;
     bottom: auto;
     width: fit-content;
-    margin: 0 var(--page-gutter) 1.5rem;
+    margin: 0 auto 1.5rem;
     transform: none;
     align-items: flex-start;
   }

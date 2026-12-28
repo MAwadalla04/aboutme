@@ -79,7 +79,20 @@ const RegistrationDiagram = () => (
   </>
 );
 
+const PipelineDiagram = ({ stages }) => (
+  <g textAnchor="middle">
+    {stages.map((stage, index) => (
+      <g key={stage} transform={`translate(200 ${50 + index * 70})`}>
+        {index > 0 && <path className="pg-art-line" d="M0 -48V-24m-5 -5 5 5 5 -5" pathLength={1} />}
+        <rect className={index === stages.length - 1 ? 'pg-art-highlight' : 'pg-art-paper'} x="-104" y="-21" width="208" height="42" rx="5" pathLength={1} />
+        <text y="5">{stage}</text>
+      </g>
+    ))}
+  </g>
+);
+
 const DIAGRAMS = {
+  pipeline: PipelineDiagram,
   documents: DocumentDiagram,
   graph: GraphDiagram,
   court: CourtDiagram,
@@ -128,7 +141,7 @@ export const ProjectVisual = ({ project, compact = false }) => {
   return (
     <div className={`pg-visual pg-visual-${project.visual}${compact ? ' pg-visual-compact' : ''}`} aria-hidden="true">
       <svg className="pg-art" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid meet" focusable="false">
-        {Diagram && <Diagram />}
+        {Diagram && <Diagram stages={project.stages} />}
       </svg>
     </div>
   );

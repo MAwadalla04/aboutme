@@ -7,6 +7,7 @@ import ProjectCardPlayground from './components/ProjectCardPlayground';
 const isProjectPlayground = new URLSearchParams(window.location.search).get('playground') === 'projects';
 
 if (!isProjectPlayground) {
+  document.body.classList.add('knicks-mode');
   const normalizedPath = window.location.pathname.replace(/\/+$/, '') || '/';
   const targetPath = normalizedPath === '/' ? '/about' : normalizedPath;
   if (window.location.pathname !== targetPath) {

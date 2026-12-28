@@ -19,10 +19,10 @@ const FeaturedProject = () => (
         </div>
       </div>
       <figure className="featured-project-figure">
-        <a href={FEATURED_PROJECT.href} target="_blank" rel="noopener noreferrer" aria-label="Explore the live KnicksIQ season archive">
+        <a href={FEATURED_PROJECT.href} target="_blank" rel="noopener noreferrer" aria-label="Open KnicksIQ chat">
           <ProjectVisual project={FEATURED_PROJECT} />
         </a>
-        <figcaption>The live season archive · React, FastAPI, PostgreSQL, MCP</figcaption>
+        <figcaption>KnicksIQ chat · {FEATURED_PROJECT.tech.join(', ')}</figcaption>
       </figure>
     </div>
   </section>

@@ -117,7 +117,7 @@ const EditorialSpecimen = ({ selected, onSelect, onOpen }) => {
                 <div className="pg-index-details">
                   <p>{project.summary}</p>
                   <div className="pg-tech-row">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
-                  <a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ExternalIcon /></a>
+                  {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ExternalIcon /></a>}
                   {onOpen && <button type="button" className="projects-index-case-study" onClick={() => onOpen(project)}>Project description <ArrowIcon /></button>}
                 </div>
                 <div className="pg-index-preview">
@@ -161,7 +161,7 @@ const CarouselSpecimen = ({ selected, onSelect, onOpen }) => {
             <article className="pg-rail-card" key={project.id}>
               <ProjectVisual project={project} />
               <div className="pg-rail-content">
-                <div className="pg-rail-meta"><span>{project.category}</span><span>{project.number} / 04</span></div>
+                <div className="pg-rail-meta"><span>{project.category}</span><span>{project.number} / {String(PROJECTS.length).padStart(2, '0')}</span></div>
                 <h3>{project.title}</h3>
                 <p>{project.summary}</p>
                 <button type="button" onClick={() => onOpen(project)}>Project description <ArrowIcon /></button>
@@ -198,9 +198,11 @@ const BentoSpecimen = ({ selected, onSelect }) => (
             <h3>{project.title}</h3>
             <p>{project.summary}</p>
             <div className="pg-bento-metric"><strong>{project.metric}</strong><span>{project.metricLabel}</span></div>
-            <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.linkLabel}: ${project.title}`}>
-              {project.linkLabel} <ExternalIcon />
-            </a>
+            {project.href && (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`${project.linkLabel}: ${project.title}`}>
+                {project.linkLabel} <ExternalIcon />
+              </a>
+            )}
           </div>
           <ProjectVisual project={project} compact={!project.featured} />
         </article>
@@ -294,7 +296,7 @@ export const CaseStudyPanel = ({ project, onClose }) => {
         ))}
         <div className="pg-panel-footer">
           <div><strong><RollingMetric value={project.metric} /></strong><span>{project.metricLabel}</span></div>
-          <a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ExternalIcon /></a>
+          {project.href && <a href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel} <ExternalIcon /></a>}
         </div>
       </section>
     </div>

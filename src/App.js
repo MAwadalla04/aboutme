@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
+import ColorBends from './components/ColorBends';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -9,10 +10,9 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import { SocialsDock } from './components/SocialsDock';
 import TerminalEgg from './components/TerminalEgg';
-import { prefersReducedMotion, runViewTransition, supportsViewTransition } from './utils/viewTransition';
+import { prefersReducedMotion } from './utils/viewTransition';
 
 const ROUTES = new Set(['/about', '/experience', '/projects']);
-const KNICKS_MODE_STORAGE_KEY = 'aboutme-knicks-mode';
 
 const normalizePath = (pathname) => {
   const path = pathname.replace(/\/+$/, '');
@@ -29,18 +29,17 @@ const PageHeader = ({ number, title, description }) => (
   </div>
 );
 
-const FLOOD_IN = { duration: 620, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' };
-const FLOOD_OUT = { duration: 460, easing: 'cubic-bezier(0.77, 0, 0.175, 1)' };
-
 function App() {
-  const [knicksMode, setKnicksMode] = useState(() => {
-    try {
-      return window.sessionStorage.getItem(KNICKS_MODE_STORAGE_KEY) === 'true';
-    } catch {
-      return false;
-    }
-  });
-  const knicksModeRef = useRef(knicksMode);
+  const [motionPaused, setMotionPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(prefersReducedMotion);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
+
   const [route, setRoute] = useState(() => normalizePath(window.location.pathname));
 
   const navigate = useCallback((path) => {
@@ -61,52 +60,6 @@ function App() {
       window.removeEventListener('popstate', handlePopState);
     };
   }, []);
-
-  const toggleKnicksMode = useCallback((event) => {
-    // The theme floods out of the control that toggled it, and recedes into it when turned off.
-    const next = !knicksModeRef.current;
-    knicksModeRef.current = next;
-    const apply = () => {
-      document.body.classList.toggle('knicks-mode', next);
-      setKnicksMode(next);
-    };
-
-    if (!supportsViewTransition()) {
-      apply();
-      return;
-    }
-    if (prefersReducedMotion()) {
-      runViewTransition(apply);
-      return;
-    }
-
-    const rect = event?.currentTarget?.getBoundingClientRect?.();
-    const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-    const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const circle = [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`];
-
-    runViewTransition(apply, {
-      mark: 'knicks-flood',
-      value: next ? 'in' : 'out',
-      onReady: () => {
-        document.documentElement.animate(
-          { clipPath: next ? circle : [...circle].reverse() },
-          { ...(next ? FLOOD_IN : FLOOD_OUT), pseudoElement: next ? '::view-transition-new(root)' : '::view-transition-old(root)' },
-        );
-      },
-    });
-  }, []);
-
-  useEffect(() => {
-    document.body.classList.toggle('knicks-mode', knicksMode);
-    try {
-      window.sessionStorage.setItem(KNICKS_MODE_STORAGE_KEY, String(knicksMode));
-    } catch {
-      // Theme state still works when storage is unavailable.
-    }
-    return () => document.body.classList.remove('knicks-mode');
-  }, [knicksMode]);
 
   useEffect(() => {
     document.title = route === '/experience'
@@ -172,7 +125,7 @@ function App() {
       <>
         <Hero />
         <SocialsDock />
-        <About knicksMode={knicksMode} onToggleKnicksMode={toggleKnicksMode} />
+        <About />
         <CurrentlyReading />
         <Contact />
       </>
@@ -182,7 +135,13 @@ function App() {
   return (
     <div className={`App app-${route.slice(1)}`}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Header knicksMode={knicksMode} route={route} navigate={navigate} />
+      <ColorBends paused={motionPaused || reducedMotion} />
+      <Header
+        route={route}
+        navigate={navigate}
+        motionPaused={motionPaused}
+        onToggleMotion={() => setMotionPaused(paused => !paused)}
+      />
       <main id="main-content">{renderPage()}</main>
       <Footer />
       <TerminalEgg />

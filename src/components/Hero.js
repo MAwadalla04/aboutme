@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import KnicksRing from './KnicksRing';
 
 const EASE = [0.16, 1, 0.3, 1];
 export const INTRO_STORAGE_KEY = 'aboutme-graph-intro-seen';
@@ -325,6 +326,7 @@ const Hero = () => {
       <section className="hero">
         <div className="container">
           <div className="hero-layout">
+            <KnicksRing ready={introPhase === 'done'} />
             <div className="hero-content">
               <h1>
                 <span

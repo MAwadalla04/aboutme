@@ -77,7 +77,7 @@ describe('portfolio featured work and surprise player', () => {
   });
 
   it('opens the official Rickroll in a new tab without mounting the deferred player', () => {
-    act(() => root.render(<Header knicksMode={false} />));
+    act(() => root.render(<Header />));
     const link = container.querySelector('.surprise-nav-btn');
     expect(link.tagName).toBe('A');
     expect(link.href).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');

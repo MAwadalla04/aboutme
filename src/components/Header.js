@@ -11,7 +11,7 @@ const PAGE_DETAILS = {
   '/projects': { number: '03', label: 'Projects' },
 };
 
-const Header = ({ knicksMode, route, navigate }) => {
+const Header = ({ route, navigate, motionPaused, onToggleMotion }) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -32,6 +32,7 @@ const Header = ({ knicksMode, route, navigate }) => {
 
   const activePath = route || getActivePath();
   const currentPage = PAGE_DETAILS[activePath] || PAGE_DETAILS['/about'];
+  const motionLabel = motionPaused ? 'Resume background animation' : 'Pause background animation';
 
   const handleInternalNavigate = (path) => (event) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) {
@@ -56,15 +57,12 @@ const Header = ({ knicksMode, route, navigate }) => {
         <nav aria-label="Primary navigation">
           <div className="current-page" aria-label={`Current page: ${currentPage.label}`}>
             <span className="current-page-value">{currentPage.label}</span>
-            <span
-              className={`knicks-mode-indicator${knicksMode ? ' is-active' : ''}`}
-              aria-label={knicksMode ? 'Knicks mode active' : 'Knicks mode inactive'}
-              title={knicksMode ? 'Knicks mode active' : 'Knicks mode inactive'}
-            />
+            <button type="button" className="knicks-motion" onClick={onToggleMotion} aria-label={motionLabel} title={motionLabel}>
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+                <path d={motionPaused ? 'M4 2v12l10-6z' : 'M3 2h3v12H3zm7 0h3v12h-3z'} />
+              </svg>
+            </button>
           </div>
-          <span className="sr-only" role="status" aria-live="polite">
-            {knicksMode ? 'Knicks mode active' : 'Knicks mode inactive'}
-          </span>
           <ul id="primary-nav" className={`nav-links${menuOpen ? ' is-open' : ''}`}>
             <li><a className={activePath === '/about' ? 'active' : ''} aria-current={activePath === '/about' ? 'page' : undefined} href="/about" onClick={handleInternalNavigate('/about')}>About</a></li>
             <li><a className={activePath === '/experience' ? 'active' : ''} aria-current={activePath === '/experience' ? 'page' : undefined} href="/experience" onClick={handleInternalNavigate('/experience')}>Experience</a></li>

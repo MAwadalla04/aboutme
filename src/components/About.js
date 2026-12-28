@@ -1,6 +1,6 @@
 import React from 'react';
 
-const About = ({ knicksMode, onToggleKnicksMode, sectionIndex }) => {
+const About = ({ sectionIndex }) => {
   return (
     <section id="about">
       <div className="container">
@@ -19,19 +19,7 @@ const About = ({ knicksMode, onToggleKnicksMode, sectionIndex }) => {
             <div className="about-connector" aria-hidden="true" />
             <div className="about-beat" style={{ '--beat-delay': '160ms' }}>
               <h3>Outside of work</h3>
-              <p>
-                I am a{' '}
-                <button
-                  type="button"
-                  className="knicks-trigger"
-                  aria-pressed={knicksMode}
-                  title={knicksMode ? 'Turn off Knicks mode' : 'Turn on Knicks mode'}
-                  onClick={onToggleKnicksMode}
-                >
-                  Knicks
-                </button>{' '}
-                fan. I built KnicksIQ, a searchable archive of the 2025–26 season with games, box scores, and player stats. It is in public beta. Send me feedback.
-              </p>
+              <p>I am a Knicks fan. I built KnicksIQ so you can argue about a lineup, compare seasons, or quiz yourself on team history. Try it and tell me where you disagree.</p>
             </div>
           </div>
         </div>

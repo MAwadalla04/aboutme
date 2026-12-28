@@ -1,6 +1,6 @@
 ---
 name: Mohamed Awadalla Portfolio
-description: An editorial engineering portfolio with an optional Knicks theme.
+description: An editorial engineering portfolio with a default Knicks theme.
 colors:
   text-primary: "#000000"
   text-secondary: "#333333"
@@ -72,7 +72,7 @@ components:
 
 ## Overview
 
-This records the implemented portfolio, rather than a new brand proposal. Broad serif headings, readable sans-serif copy, small monospaced labels, generous vertical spacing, and fine rules create an editorial rhythm. Product imagery supplies concrete evidence of the work. The optional Knicks theme applies a stronger sports identity to the same structure.
+Broad serif headings, readable sans-serif copy, small monospaced labels, generous vertical spacing, and fine rules create an editorial rhythm. The Knicks championship ring starts with AWADALLA facing forward. Drag in any direction or use the arrow keys, hold Shift for fine adjustments, and double-click or press Home to restore the nameplate. The header pause control stops the flowing background, which stays still with reduced motion.
 
 The existing animated introduction and hero graph are user-preserved signature elements. Extend the surrounding system without replacing them. No product interview or named creative North Star has been established; the descriptions here are observations of the code and reviewed surfaces.
 
@@ -80,7 +80,7 @@ The existing animated introduction and hero graph are user-preserved signature e
 
 - Expanded serif headings with restrained monospaced metadata.
 - Mostly flat, ruled sections with large product imagery.
-- A monochrome default and an optional blue, orange, and navy theme.
+- A single blue, orange, and navy theme with a transparent social dock.
 
 Source authority: `src/index.css`, `src/components/FeaturedProject.css`, and the live index and panel rules in `src/components/ProjectCardPlayground.css`. The latter also contains experimental layouts; those are not defaults for the live portfolio. Local page placement belongs in `.impeccable/surfaces/src-app-js.md`.
 
@@ -88,11 +88,11 @@ Source authority: `src/index.css`, `src/components/FeaturedProject.css`, and the
 
 ### Primary
 
-Black ink carries headings, links, rules, and primary emphasis in the default theme. Secondary gray carries copy, and muted gray carries supporting information. The frontmatter records base values; runtime CSS variables carry theme overrides.
+White carries headings and primary text. Pale blue carries supporting information against the navy background.
 
 ### Secondary
 
-Knicks blue, orange, navy, and white are the existing optional theme palette. Blue becomes the page canvas, navy anchors panels and the header, and orange marks accents and selected states. The real KnicksIQ screenshot retains its own product colors in either theme.
+Knicks blue and navy anchor the Color Bends background, with muted orange in the waves and bright orange for jersey stripes and selected states. The interactive ring adapts the supplied KnicksIQ scene with a personalized nameplate. The KnicksIQ project preview retains its court diagram.
 
 ### Neutral
 

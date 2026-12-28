@@ -9,7 +9,7 @@ related_targets: ["src/components/VisualIndex.js","src/components/FeaturedProjec
 
 THESIS: KnicksIQ is the first visible proof of Mohamed's engineering, with a real product capture and direct access to the live archive.
 
-OWN-WORLD: Preserve Harmond headings, readable Inter metrics, monochrome editorial rules, and the existing optional Knicks theme. Blue and orange belong to the featured work.
+OWN-WORLD: Preserve Harmond headings, readable Inter metrics, and editorial rules. Use Knicks colors with Color Bends and the championship ring across the portfolio.
 
 STORY: Meet Mohamed, read the personal background and reading list, and explore KnicksIQ and other work on the dedicated Projects page.
 
