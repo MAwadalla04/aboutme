@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 
-const RESUME_URL = `${process.env.PUBLIC_URL}/resume/Mohamed%27s%20Resume.pdf`;
+const RESUME_URL = `${process.env.PUBLIC_URL}/resume/Mohamed_Awadalla_Resume.pdf`;
 
 const TerminalEgg = () => {
   const [isOpen, setIsOpen] = useState(false);

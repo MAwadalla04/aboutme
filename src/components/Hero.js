@@ -360,7 +360,7 @@ const Hero = () => {
                   <span aria-hidden="true">→</span>
                 </a>
                 <a
-                  href={`${process.env.PUBLIC_URL}/resume/Mohamed%27s%20Resume.pdf`}
+                  href={`${process.env.PUBLIC_URL}/resume/Mohamed_Awadalla_Resume.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="download-btn"

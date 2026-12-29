@@ -42,7 +42,7 @@ Evaluated primarily in desktop browsers during resume reviews and technical scre
 - **LegalDocuMan**: Contract deadline and processing engine with screenshot at `public/images/projects/legaldocuman-contract.jpg`.
 - **RF-DETR Object Detection**: Fine-tuned model on synthetic and public data with symposium documentation at `public/images/projects/dls-symposium.jpg`.
 - **Micrograd / Autograd**: Neural network backpropagation visualization with architecture diagram at `public/images/projects/autograd-network.jpg`.
-- Verified resume PDF at `public/resume/Mohamed's Resume.pdf`.
+- Verified resume PDF at `public/resume/Mohamed_Awadalla_Resume.pdf`.
 
 ## Product Principles
 
