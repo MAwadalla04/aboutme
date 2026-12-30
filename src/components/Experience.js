@@ -6,10 +6,10 @@ const Experience = ({ showHeader = true }) => {
       title: 'Software Development & Automation Intern',
       company: 'New York City Emergency Management',
       location: 'Brooklyn, NY',
-      date: 'June 2025 – August 2026',
+      date: 'June 2025 – Present',
       description: [
-        'Replaced a spreadsheet workflow with a REST API that processed 1,000+ registrations. Caught failures before users noticed.',
-        'Automated compliance reporting for a legal team managing citywide emergency contracts. Reduced manual tracking from hours to minutes.',
+        'Built the websites and registration platform for the first and second annual NYCEM Disaster Law Symposiums, tracking about 500 registrants through the Zoom Events API.',
+        'Automated reminders, follow-ups, and reporting for 63 objectives in the Office of the Chief Counsel.',
         'Built pipelines that processed legal documents ahead of a hard migration deadline. Failure meant missing the court date.',
         'Evaluated 8 vendors on security and integration fit. Recommended the architecture to Chief Counsel.'
       ]

@@ -9,7 +9,7 @@ const About = ({ sectionIndex }) => {
           <div className="about-text">
             <div className="about-beat" style={{ '--beat-delay': '0ms' }}>
               <h3>What I build</h3>
-              <p>I build software for operations teams. LegalDocuMan reads legal contracts, pulls out their end dates, and detects signatures. For signature detection I fine-tuned an RF-DETR model on synthetic data and public datasets.</p>
+              <p>I build software for operations teams. Orin reads legal contracts, pulls out their end dates, and detects signatures. For signature detection I fine-tuned an RF-DETR model on 3,996 images from three public datasets.</p>
             </div>
             <div className="about-connector" aria-hidden="true" />
             <div className="about-beat" style={{ '--beat-delay': '80ms' }}>
